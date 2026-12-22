@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    container_name: devops-backend
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  proxy:
+    build: ./nginx
+    container_name: devops-nginx-proxy
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
